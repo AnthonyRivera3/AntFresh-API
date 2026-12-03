@@ -1,9 +1,9 @@
+
 import { Router } from "express";
 import { supabase } from "../config/supabase.js";
-import type { Tables } from "../types/database.types.js";
+import type { Tables, TablesUpdate } from "../types/database.types.js";
 import { validateProduct } from "../validation/productValidation.js";
-import type { TablesUpdate } from "../types/database.types.js";
-import type { Response } from "express";
+import { HttpError } from "../errors/HttpError.js";
 
 const router = Router();
 
@@ -14,24 +14,19 @@ type ProductWithDepartment = Product & {
   departments: Pick<Department, "id" | "name"> | null;
 };
 
-function handleProductDatabaseError(
-  res: Response,
-  error: { code: string; message: string },
-): void {
+// Handle Supabase database errors
+function handleProductDatabaseError(error: {
+  code: string;
+  message: string;
+}): never {
   // Unique constraint violation
   if (error.code === "23505") {
-    res.status(409).json({
-      error: "A product with this SKU already exists",
-    });
-    return;
+    throw new HttpError(409, "A product with this SKU already exists");
   }
 
   // Foreign key constraint violation
   if (error.code === "23503") {
-    res.status(400).json({
-      error: "The specified department does not exist",
-    });
-    return;
+    throw new HttpError(400, "The specified department does not exist");
   }
 
   // Invalid database values
@@ -40,18 +35,12 @@ function handleProductDatabaseError(
     error.code === "23502" ||
     error.code === "22003"
   ) {
-    res.status(400).json({
-      error: "Product data violates database requirements",
-    });
-    return;
+    throw new HttpError(400, "Product data violates database requirements");
   }
 
-  console.error(error.message);
-
-  res.status(500).json({
-    error: "An unexpected database error occurred",
-  });
+  throw new HttpError(500, "An unexpected database error occurred", error);
 }
+
 // GET all products with optional filters
 router.get("/", async (req, res) => {
   const { department, sku, brand, stock, sort, order } = req.query;
@@ -59,10 +48,7 @@ router.get("/", async (req, res) => {
   // Validate text filters
   for (const value of [department, sku, brand]) {
     if (value !== undefined && (typeof value !== "string" || !value.trim())) {
-      res.status(400).json({
-        error: "Filters must be nonempty strings",
-      });
-      return;
+      throw new HttpError(400, "Filters must be nonempty strings");
     }
   }
 
@@ -73,10 +59,7 @@ router.get("/", async (req, res) => {
     stock !== "out" &&
     stock !== "available"
   ) {
-    res.status(400).json({
-      error: "Stock must be low, out, or available",
-    });
-    return;
+    throw new HttpError(400, "Stock must be low, out, or available");
   }
 
   // Validate sorting column
@@ -88,18 +71,12 @@ router.get("/", async (req, res) => {
     sort !== "quantity" &&
     sort !== "pallet_count"
   ) {
-    res.status(400).json({
-      error: "Invalid sorting field",
-    });
-    return;
+    throw new HttpError(400, "Invalid sorting field");
   }
 
   // Validate sorting direction
   if (order !== undefined && order !== "asc" && order !== "desc") {
-    res.status(400).json({
-      error: "Order must be asc or desc",
-    });
-    return;
+    throw new HttpError(400, "Order must be asc or desc");
   }
 
   // Establish the initial database query
@@ -145,12 +122,7 @@ router.get("/", async (req, res) => {
   const { data, error } = await query;
 
   if (error) {
-    console.error(error.message);
-
-    res.status(500).json({
-      error: "Failed to retrieve products",
-    });
-    return;
+    throw new HttpError(500, "Failed to retrieve products", error);
   }
 
   const products: ProductWithDepartment[] = data;
@@ -162,15 +134,16 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   const id = Number(req.params.id);
 
+  // Validate the product ID
   if (
     !/^[1-9]\d*$/.test(req.params.id) ||
     !Number.isInteger(id) ||
     id > 2147483647
   ) {
-    res.status(400).json({
-      error: "Product ID must be a valid positive integer",
-    });
-    return;
+    throw new HttpError(
+      400,
+      "Product ID must be a valid positive integer",
+    );
   }
 
   const { data, error } = await supabase
@@ -179,20 +152,14 @@ router.get("/:id", async (req, res) => {
     .eq("id", id)
     .maybeSingle();
 
+  // Handle database errors
   if (error) {
-    console.error(error.message);
-
-    res.status(500).json({
-      error: "Failed to retrieve product",
-    });
-    return;
+    throw new HttpError(500, "Failed to retrieve product", error);
   }
 
+  // Handle nonexistent products
   if (!data) {
-    res.status(404).json({
-      error: "Product not found",
-    });
-    return;
+    throw new HttpError(404, "Product not found");
   }
 
   const product: ProductWithDepartment = data;
@@ -200,155 +167,131 @@ router.get("/:id", async (req, res) => {
   res.status(200).json(product);
 });
 
-
-
 // POST - Create a new supermarket product
 router.post("/", async (req, res) => {
+  const validation = validateProduct(req.body);
 
-    const validation = validateProduct(req.body);
+  // Reject invalid product information
+  if (!validation.valid) {
+    throw new HttpError(400, validation.error);
+  }
 
-    // Reject invalid product information
-    if (!validation.valid) {
-        res.status(400).json({
-            error: validation.error
-        });
-        return;
-    }
+  // Insert the validated product into Supabase
+  const { data, error } = await supabase
+    .from("products")
+    .insert(validation.product)
+    .select("*, departments!inner(id, name)")
+    .single();
 
-    // Insert the validated product into Supabase
-    const { data, error } = await supabase
-        .from("products")
-        .insert(validation.product)
-        .select("*, departments!inner(id, name)")
-        .single();
+  // Handle database errors
+  if (error) {
+    handleProductDatabaseError(error);
+  }
 
-    // Handle database errors
-    if (error) {
-        handleProductDatabaseError(res, error);
-        return;
-    }
+  const product: ProductWithDepartment = data;
 
-    const product: ProductWithDepartment = data;
-
-    // Return the newly created product
-    res.status(201).json({
-        message: "Product created successfully",
-        product
-    });
+  // Return the newly created product
+  res.status(201).json({
+    message: "Product created successfully",
+    product,
+  });
 });
-
-
 
 // PUT - Update an existing supermarket product
 router.put("/:id", async (req, res) => {
+  const id = Number(req.params.id);
 
-    const id = Number(req.params.id);
+  // Validate the product ID
+  if (
+    !/^[1-9]\d*$/.test(req.params.id) ||
+    !Number.isInteger(id) ||
+    id > 2147483647
+  ) {
+    throw new HttpError(
+      400,
+      "Product ID must be a valid positive integer",
+    );
+  }
 
-    // Validate the product ID
-    if (
-        !/^[1-9]\d*$/.test(req.params.id) ||
-        !Number.isInteger(id) ||
-        id > 2147483647
-    ) {
-        res.status(400).json({
-            error: "Product ID must be a valid positive integer"
-        });
-        return;
-    }
+  // Validate the updated product information
+  const validation = validateProduct(req.body);
 
-    // Validate the updated product information
-    const validation = validateProduct(req.body);
+  if (!validation.valid) {
+    throw new HttpError(400, validation.error);
+  }
 
-    if (!validation.valid) {
-        res.status(400).json({
-            error: validation.error
-        });
-        return;
-    }
+  // Create a typed update object
+  const updatedProduct: TablesUpdate<"products"> = {
+    ...validation.product,
+    updated_at: new Date().toISOString(),
+  };
 
-    // Create a typed update object
-    const updatedProduct: TablesUpdate<"products"> = {
-        ...validation.product,
-        updated_at: new Date().toISOString()
-    };
+  // Update the specified product
+  const { data, error } = await supabase
+    .from("products")
+    .update(updatedProduct)
+    .eq("id", id)
+    .select("*, departments!inner(id, name)")
+    .maybeSingle();
 
-    // Update the specified product
-    const { data, error } = await supabase
-        .from("products")
-        .update(updatedProduct)
-        .eq("id", id)
-        .select("*, departments!inner(id, name)")
-        .maybeSingle();
+  // Handle database errors
+  if (error) {
+    handleProductDatabaseError(error);
+  }
 
-    // Handle database errors
-    if (error) {
-        handleProductDatabaseError(res, error);
-        return;
-    }
+  // Handle nonexistent products
+  if (!data) {
+    throw new HttpError(404, "Product not found");
+  }
 
-    // Handle nonexistent products
-    if (!data) {
-        res.status(404).json({
-            error: "Product not found"
-        });
-        return;
-    }
+  const product: ProductWithDepartment = data;
 
-    const product: ProductWithDepartment = data;
-
-    res.status(200).json({
-        message: "Product updated successfully",
-        product
-    });
+  res.status(200).json({
+    message: "Product updated successfully",
+    product,
+  });
 });
-
-
 
 // DELETE - Remove an existing supermarket product
 router.delete("/:id", async (req, res) => {
+  const id = Number(req.params.id);
 
-    const id = Number(req.params.id);
+  // Validate the product ID
+  if (
+    !/^[1-9]\d*$/.test(req.params.id) ||
+    !Number.isInteger(id) ||
+    id > 2147483647
+  ) {
+    throw new HttpError(
+      400,
+      "Product ID must be a valid positive integer",
+    );
+  }
 
-    // Validate the product ID
-    if (
-        !/^[1-9]\d*$/.test(req.params.id) ||
-        !Number.isInteger(id) ||
-        id > 2147483647
-    ) {
-        res.status(400).json({
-            error: "Product ID must be a valid positive integer"
-        });
-        return;
-    }
+  // Delete only the specified product
+  const { data, error } = await supabase
+    .from("products")
+    .delete()
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
 
-    // Delete only the specified product
-    const { data, error } = await supabase
-        .from("products")
-        .delete()
-        .eq("id", id)
-        .select("*")
-        .maybeSingle();
+  // Handle database errors
+  if (error) {
+    handleProductDatabaseError(error);
+  }
 
-    // Handle database errors
-    if (error) {
-        handleProductDatabaseError(res, error);
-        return;
-    }
+  // Handle nonexistent products
+  if (!data) {
+    throw new HttpError(404, "Product not found");
+  }
 
-    // Handle nonexistent products
-    if (!data) {
-        res.status(404).json({
-            error: "Product not found"
-        });
-        return;
-    }
+  const deletedProduct: Product = data;
 
-    const deletedProduct: Product = data;
-
-    res.status(200).json({
-        message: "Product deleted successfully",
-        product: deletedProduct
-    });
+  res.status(200).json({
+    message: "Product deleted successfully",
+    product: deletedProduct,
+  });
 });
 
 export default router;
