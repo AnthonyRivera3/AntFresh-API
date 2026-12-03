@@ -4,6 +4,7 @@ import { supabase } from "../config/supabase.js";
 import type { Tables, TablesUpdate } from "../types/database.types.js";
 import { validateProduct } from "../validation/productValidation.js";
 import { HttpError } from "../errors/HttpError.js";
+import { requireApiKey } from "../middleware/requireApiKey.js";
 
 const router = Router();
 
@@ -168,7 +169,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // POST - Create a new supermarket product
-router.post("/", async (req, res) => {
+router.post("/", requireApiKey, async (req, res) => {
   const validation = validateProduct(req.body);
 
   // Reject invalid product information
@@ -198,15 +199,25 @@ router.post("/", async (req, res) => {
 });
 
 // PUT - Update an existing supermarket product
-router.put("/:id", async (req, res) => {
-  const id = Number(req.params.id);
+router.put("/:id", requireApiKey, async (req, res) => {
+  const rawId = req.params.id;
 
-  // Validate the product ID
+  // Validate the product ID type and format
   if (
-    !/^[1-9]\d*$/.test(req.params.id) ||
-    !Number.isInteger(id) ||
-    id > 2147483647
+    typeof rawId !== "string" ||
+    !/^[1-9]\d*$/.test(rawId)
   ) {
+    throw new HttpError(
+      400,
+      "Product ID must be a valid positive integer",
+    );
+  }
+
+  // Convert the validated ID into a number
+  const id = Number(rawId);
+
+  // Validate the PostgreSQL integer range
+  if (!Number.isInteger(id) || id > 2147483647) {
     throw new HttpError(
       400,
       "Product ID must be a valid positive integer",
@@ -253,15 +264,25 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE - Remove an existing supermarket product
-router.delete("/:id", async (req, res) => {
-  const id = Number(req.params.id);
+router.delete("/:id", requireApiKey, async (req, res) => {
+  const rawId = req.params.id;
 
-  // Validate the product ID
+  // Validate the product ID type and format
   if (
-    !/^[1-9]\d*$/.test(req.params.id) ||
-    !Number.isInteger(id) ||
-    id > 2147483647
+    typeof rawId !== "string" ||
+    !/^[1-9]\d*$/.test(rawId)
   ) {
+    throw new HttpError(
+      400,
+      "Product ID must be a valid positive integer",
+    );
+  }
+
+  // Convert the validated ID into a number
+  const id = Number(rawId);
+
+  // Validate the PostgreSQL integer range
+  if (!Number.isInteger(id) || id > 2147483647) {
     throw new HttpError(
       400,
       "Product ID must be a valid positive integer",
