@@ -1,0 +1,2 @@
+@media(max-width:850px) { .af-products-filters { grid-template-columns:1fr 1fr; } .af-products-search { grid-column:1/-1; } }
+@media(max-width:540px) { .af-products-heading { align-items:flex-start; flex-direction:column; } .af-products-heading h1 { font-size:28px; } .af-products-filters { grid-template-columns:1fr; padding:14px; } .af-products-pagination { flex-wrap:wrap; padding:12px; } }

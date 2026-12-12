@@ -1,0 +1,19 @@
+.af-products-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.af-products-heading span { color:var(--primary-light); font-size:10px; font-weight:750; letter-spacing:1.6px; }
+.af-products-heading h1 { color:var(--primary); font-size:34px; letter-spacing:-1px; font-weight:800; margin:5px 0 6px; }
+.af-products-heading p { color:var(--text-secondary); font-size:14px; margin:0; }
+.af-products-refresh { display:flex; align-items:center; gap:8px; background:white; border:1px solid var(--border); border-radius:8px; padding:10px 15px; font-weight:700; color:var(--primary); font-size:13px; }
+.af-products-refresh:disabled { opacity:.5; cursor:default; }
+.af-products-note { padding:12px 15px; border:1px solid #d9e5d7; border-radius:8px; background:#edf4eb; color:#47604d; font-size:12px; margin-bottom:18px; }
+.af-products-panel { border:1px solid var(--border); background:white; border-radius:12px; min-width:0; }
+.af-products-filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:12px; padding:18px; }
+.af-products-filters label { display:grid; gap:6px; min-width:0; font-size:12px; color:var(--primary); font-weight:700; }
+.af-products-filters input,.af-products-filters select { min-width:0; width:100%; padding:10px; border:1px solid var(--border); border-radius:7px; background:white; color:var(--text-primary); font-size:13px; font-weight:400; }
+.af-products-search > div { display:flex; align-items:center; gap:7px; padding-left:10px; border:1px solid var(--border); border-radius:7px; color:var(--text-secondary); }
+.af-products-search svg { flex-shrink:0; }
+.af-products-search input { border:0; background:transparent; }
+.af-products-count { padding:0 18px 13px; color:var(--text-secondary); font-size:12px; }
+.af-products-pagination { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 18px; border-top:1px solid var(--border); color:var(--text-secondary); font-size:12px; }
+.af-products-pagination > div { display:flex; align-items:center; gap:10px; }
+.af-products-pagination button { border:1px solid var(--border); background:white; color:var(--primary); padding:7px 10px; border-radius:6px; font-weight:650; }
+.af-products-pagination button:disabled { opacity:.45; cursor:default; }
