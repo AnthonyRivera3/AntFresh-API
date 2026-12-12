@@ -13,7 +13,7 @@ export default function Hero() {
           <p>One workspace for your supermarket inventory. Organize products, track stock by unit or pallet, and keep your departments running smoothly.</p>
           <div className="af-hero-actions">
             <Link to="/register" className="af-hero-primary">Get started <ArrowRight size={19} /></Link>
-            <Link to="/dashboard" className="af-hero-secondary">Explore dashboard</Link>
+            <Link to="/dashboard" className="af-hero-secondary">Open dashboard</Link>
           </div>
           <div className="af-hero-note"><ShieldCheck size={17} /> Designed for private, account-based inventory management.</div>
         </div>

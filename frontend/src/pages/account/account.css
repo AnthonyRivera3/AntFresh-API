@@ -1,0 +1,13 @@
+.af-account { display: grid; gap: 18px; max-width: 850px; }
+.af-account header span { font-size: 10px; font-weight: 750; letter-spacing: 1.8px; color: var(--primary-light); }
+.af-account h1 { font-size: 32px; font-weight: 800; color: var(--primary); letter-spacing: -1px; margin: 5px 0; }
+.af-account p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.af-account-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: grid; gap: 10px; min-width: 0; }
+.af-account-panel > svg { color: var(--primary-light); }
+.af-account-panel h2 { font-size: 18px; font-weight: 750; color: var(--primary); }
+.af-account-panel code, .af-account-panel strong { overflow-wrap: anywhere; }
+.af-account-panel button, .af-account-logout { justify-self: start; display: inline-flex; gap: 8px; align-items: center; padding: 10px 15px; border-radius: 7px; font-size: 14px; font-weight: 700; background: var(--primary-light); color: white; }
+.af-account-logout { background: white; color: #991b1b; border: 1px solid #e9caca; }
+.af-account button:disabled { opacity: .55; cursor: not-allowed; }
+.af-account-success { color: var(--primary-light); background: #edf6e9; border-radius: 7px; padding: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.af-account-error { color: #991b1b !important; }

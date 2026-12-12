@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Leaf, Menu, X, ArrowRight } from "lucide-react";
+import { useAuth } from "../../context/auth-context";
 import "./navbar.css";
 import "./navbar-mobile.css";
 
 export default function Navbar() {
+  const { user, loading } = useAuth();
   const [open, setOpen] = useState(false);
   const closeMenu = () => setOpen(false);
   return (
@@ -20,10 +22,9 @@ export default function Navbar() {
         <nav id="af-navigation" className={`af-nav ${open ? "af-nav-open" : ""}`} aria-label="Main navigation">
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <a href="/#features" onClick={closeMenu}>Features</a>
-          <NavLink to="/dashboard" onClick={closeMenu}>Dashboard preview</NavLink>
+          <NavLink to="/dashboard" onClick={closeMenu}>Dashboard</NavLink>
           <div className="af-nav-actions">
-            <NavLink to="/login" onClick={closeMenu}>Sign in</NavLink>
-            <Link className="af-nav-cta" to="/register" onClick={closeMenu}>Get started <ArrowRight size={16} /></Link>
+            {!loading && (user ? <Link className="af-nav-cta" to="/dashboard/account" onClick={closeMenu}>My account <ArrowRight size={16} /></Link> : <><NavLink to="/login" onClick={closeMenu}>Sign in</NavLink><Link className="af-nav-cta" to="/register" onClick={closeMenu}>Get started <ArrowRight size={16} /></Link></>)}
           </div>
         </nav>
       </div>

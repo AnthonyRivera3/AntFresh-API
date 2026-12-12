@@ -20,7 +20,7 @@ export default function Dashboard() {
   return (
     <section className="af-dashboard" aria-labelledby="af-dashboard-title">
       <div className="af-dashboard-heading"><div><span>BUSINESS WORKSPACE</span><h1 id="af-dashboard-title">Inventory overview</h1><p>Monitor products, departments and stock levels in one place.</p></div><Link to="/dashboard/products" className="af-dashboard-action">View products <ArrowRight size={17} /></Link></div>
-      <div className="af-dashboard-preview-note">Shared Project 4 catalog · Live, read-only preview. Private business inventory and sign-in protection are not enabled yet.</div>
+      <div className="af-dashboard-preview-note">Shared Project 4 catalog · Live, read-only data. You are signed in; private business inventory will be enabled in the next phase.</div>
       {loading || error ? <InventoryStatus loading={loading} error={error} refresh={refresh} /> : <>
         <div className="af-dashboard-stats">{stats.map(stat => <StatisticsCard key={stat.label} {...stat} />)}</div>
         <div className="af-dashboard-panel">

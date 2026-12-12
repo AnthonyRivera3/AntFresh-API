@@ -2,6 +2,7 @@
 import express from "express";
 import "dotenv/config";
 import cors from "cors";
+import authRouter from "./routes/auth.js";
 
 import productsRouter from "./routes/products.js";
 import departmentsRouter from "./routes/departments.js";
@@ -54,6 +55,7 @@ app.get("/", (req, res) => {
 // API routes
 app.use("/api/products", productsRouter);
 app.use("/api/departments", departmentsRouter);
+app.use("/api/auth", authRouter);
 
 // Handle nonexistent routes
 app.use(notFound);
