@@ -1,5 +1,7 @@
+
 import express from "express";
 import "dotenv/config";
+import cors from "cors";
 
 import productsRouter from "./routes/products.js";
 import departmentsRouter from "./routes/departments.js";
@@ -12,8 +14,33 @@ const app = express();
 
 const PORT = Number(process.env.PORT || 5000);
 
+// CORS allowlist
+const allowedOrigins = (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 // Global middleware
 app.use(requestLogger);
+
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(null, false);
+            }
+        },
+        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization",
+            "x-api-key"
+        ]
+    })
+);
+
 app.use(express.json());
 
 // Welcome endpoint
