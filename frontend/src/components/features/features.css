@@ -1,0 +1,9 @@
+.af-features { max-width: 1320px; margin: auto; padding: 74px 40px 84px; scroll-margin-top: 95px; }
+.af-features-heading > span { font-size: 10px; font-weight: 750; letter-spacing: 2px; color: var(--primary-light); }
+.af-features-heading h2 { font-size: 36px; font-weight: 800; letter-spacing: -1.4px; color: var(--primary); margin: 8px 0; }
+.af-features-heading p { font-size: 15px; color: var(--text-secondary); margin: 0 0 30px; }
+.af-features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.af-feature-card { padding: 24px; border: 1px solid var(--border); background: white; border-radius: 12px; }
+.af-feature-card > div { background: #e9f2e8; color: var(--primary-light); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; }
+.af-feature-card h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 750; color: var(--primary); }
+.af-feature-card p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }

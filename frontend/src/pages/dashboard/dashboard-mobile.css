@@ -1,0 +1,2 @@
+@media (max-width: 1100px) { .af-dashboard-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 540px) { .af-dashboard-heading { align-items: flex-start; flex-direction: column; } .af-dashboard-heading h1 { font-size: 28px; } .af-dashboard-panel-heading { padding: 16px; align-items: flex-start; flex-direction: column; } .af-dashboard-stats { gap: 10px; } }

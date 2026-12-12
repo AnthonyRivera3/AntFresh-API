@@ -1,0 +1,5 @@
+.af-stat-card { padding: 20px; background: white; border: 1px solid var(--border); border-radius: 12px; min-width: 0; }
+.af-stat-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; background: #e9f2e8; color: var(--primary-light); }
+.af-stat-card p { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 13px 0 5px; }
+.af-stat-card strong { display: block; font-size: 29px; line-height: 1.15; font-weight: 800; color: var(--primary); }
+.af-stat-card small { display: block; margin-top: 7px; font-size: 11px; color: var(--text-secondary); }

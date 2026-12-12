@@ -1,0 +1,5 @@
+.af-workspace { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; background: var(--background); }
+.af-workspace-main { min-width: 0; }
+.af-workspace-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 32px; min-height: 73px; background: white; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+.af-workspace-header a { display: inline-flex; gap: 8px; align-items: center; color: var(--primary); font-weight: 700; white-space: nowrap; }
+.af-workspace-content { max-width: 1500px; margin: auto; padding: 32px; }

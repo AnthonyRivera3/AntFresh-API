@@ -1,0 +1,7 @@
+.af-footer { background: #fff; border-top: 1px solid var(--border); }
+.af-footer-inner { max-width: 1320px; margin: auto; padding: 30px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.af-footer-brand { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; color: var(--primary); }
+.af-footer p { color: var(--text-secondary); font-size: 12px; margin: 6px 0 0; }
+.af-footer nav { display: flex; gap: 18px; font-size: 13px; font-weight: 600; }
+.af-footer nav a:hover { color: var(--primary-light); }
+.af-footer small { font-size: 11px; color: var(--text-secondary); }

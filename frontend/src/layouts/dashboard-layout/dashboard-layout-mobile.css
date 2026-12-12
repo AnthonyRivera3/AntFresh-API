@@ -1,0 +1,2 @@
+@media (max-width: 800px) { .af-workspace { grid-template-columns: minmax(0,1fr); } .af-workspace-header { padding: 13px 20px; min-height: 54px; } .af-workspace-content { padding: 24px 20px; } }
+@media (max-width: 480px) { .af-workspace-header { font-size: 11px; padding: 12px 16px; } .af-workspace-content { padding: 20px 16px; } }

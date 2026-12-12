@@ -1,0 +1,2 @@
+@media (max-width: 900px) { .af-hero-inner { grid-template-columns: 1fr; padding: 65px 32px; gap: 40px; } .af-hero-preview { max-width: 550px; width: 100%; } }
+@media (max-width: 480px) { .af-hero-inner { padding: 48px 20px; gap: 28px; } .af-hero-copy h1 { font-size: 47px; letter-spacing: -2px; } .af-hero-copy > p { font-size: 15px; } .af-hero-actions { flex-direction: column; } .af-hero-preview { padding: 16px; } .af-preview-heading h2 { font-size: 19px; } .af-preview-row { grid-template-columns: 70px 1fr; } }

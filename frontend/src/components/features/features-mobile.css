@@ -1,0 +1,2 @@
+@media (max-width: 900px) { .af-features { padding: 55px 32px; } .af-features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .af-features { padding: 42px 20px; } .af-features-heading h2 { font-size: 29px; } .af-features-grid { grid-template-columns: 1fr; } .af-feature-card { padding: 20px; } }

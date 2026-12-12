@@ -1,0 +1,5 @@
+.af-placeholder { max-width: 850px; margin: 30px auto; padding: 44px; border: 1px solid var(--border); border-radius: 14px; background: white; }
+.af-placeholder > span { font-size: 10px; font-weight: 750; letter-spacing: 2px; color: var(--primary-light); }
+.af-placeholder h1 { margin: 8px 0; font-size: 34px; font-weight: 800; color: var(--primary); }
+.af-placeholder p { color: var(--text-secondary); line-height: 1.7; margin: 0 0 22px; }
+.af-placeholder a { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-light); font-weight: 700; font-size: 14px; }
