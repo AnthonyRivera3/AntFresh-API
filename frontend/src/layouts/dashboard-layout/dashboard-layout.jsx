@@ -12,7 +12,7 @@ export default function DashboardLayout() {
       <Sidebar />
       <div className="af-workspace-main">
         <header className="af-workspace-header"><span>Inventory management / Workspace</span><Link to="/dashboard/account" title={user?.email} style={{ minWidth: 0, whiteSpace: "normal", overflowWrap: "anywhere" }}><UserRound size={19} style={{ flexShrink: 0 }} /> {user?.email ?? "Account"}</Link></header>
-        <main className="af-workspace-content"><Outlet /></main>
+        <main key={user?.id} className="af-workspace-content"><Outlet /></main>
       </div>
     </div>
   );

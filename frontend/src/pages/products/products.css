@@ -17,3 +17,7 @@
 .af-products-pagination > div { display:flex; align-items:center; gap:10px; }
 .af-products-pagination button { border:1px solid var(--border); background:white; color:var(--primary); padding:7px 10px; border-radius:6px; font-weight:650; }
 .af-products-pagination button:disabled { opacity:.45; cursor:default; }
+
+.af-products-heading-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.af-products-add { display:flex; align-items:center; gap:8px; background:var(--primary-light); color:white; padding:10px 15px; border:1px solid var(--primary-light); border-radius:8px; font-size:13px; font-weight:700; }
+.af-products-add:disabled { opacity:.55; cursor:default; }

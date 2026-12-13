@@ -1,0 +1,1 @@
+@media(max-width:540px) { .af-product-form { padding:15px; } .af-product-form-fields { grid-template-columns:1fr; } .af-product-form-actions { flex-wrap:wrap; } }

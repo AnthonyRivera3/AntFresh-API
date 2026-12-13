@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { RefreshCw, Search } from "lucide-react";
+import { RefreshCw, Search, Plus } from "lucide-react";
 import useInventory from "../../hooks/use-inventory.jsx";
 import ProductTable from "../../components/product-table/product-table.jsx";
+import ProductForm from "../../components/product-form/product-form.jsx";
+import DeleteConfirmation from "../../components/delete-confirmation/delete-confirmation.jsx";
 import InventoryStatus from "../../components/inventory-status/inventory-status.jsx";
 import { departmentName, LOW_STOCK_THRESHOLD } from "../../lib/inventory";
 import "./products.css";
@@ -10,7 +12,7 @@ import "./products-mobile.css";
 
 const PAGE_SIZE = 25;
 const views = {
-  all: { title: "Products", description: "Browse and filter the existing AntFresh product catalog." },
+  all: { title: "My Inventory", description: "Manage your private business inventory." },
   pallets: { title: "Pallet inventory", description: "Review products with pallets available and units per pallet." },
   low: { title: "Low stock", description: `Review products with ${LOW_STOCK_THRESHOLD} units or fewer, including out-of-stock products.` },
 };
@@ -22,6 +24,13 @@ export default function Products({ mode = "all" }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
+  const [editor, setEditor] = useState(null);
+  const [deleting, setDeleting] = useState(null);
+  const [notice, setNotice] = useState("");
+  const startEdit = product => { setNotice(""); setEditor({ product }); };
+  const startDelete = product => { setNotice(""); setDeleting(product); };
+  const finish = message => { setEditor(null); setDeleting(null); setNotice(message); refresh(); };
+  const editing = Boolean(editor || deleting);
   const view = views[mode] ?? views.all;
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -45,8 +54,11 @@ export default function Products({ mode = "all" }) {
   };
 
   return <section className="af-products-page">
-    <div className="af-products-heading"><div><span>BUSINESS WORKSPACE</span><h1>{view.title}</h1><p>{view.description}</p></div><button type="button" className="af-products-refresh" onClick={refresh} disabled={loading}><RefreshCw size={17} /> Refresh</button></div>
-    <div className="af-products-note">Shared catalog preview · Read-only until authentication and private inventory are implemented.</div>
+    <div className="af-products-heading"><div><span>BUSINESS WORKSPACE</span><h1>{view.title}</h1><p>{view.description}</p></div><div className="af-products-heading-actions"><button type="button" className="af-products-refresh" onClick={refresh} disabled={loading || editing}><RefreshCw size={17} /> Refresh</button>{mode === "all" && <button type="button" className="af-products-add" disabled={loading || Boolean(error) || editing} onClick={() => { setNotice(""); setEditor({ product: null }); }}><Plus size={17}/> Add product</button>}</div></div>
+    <div className="af-products-note">Private inventory · Only records owned by your account are shown. Add items from the shared catalog.</div>
+    {notice && <p className="af-products-note" role="status">{notice}</p>}
+    {editor && <ProductForm key={editor.product?.id ?? "new"} product={editor.product} onClose={() => setEditor(null)} onSaved={() => finish("Inventory saved.")}/> }
+    {deleting && <DeleteConfirmation key={deleting.id} product={deleting} onClose={() => setDeleting(null)} onDeleted={() => finish("Inventory record removed.")}/> }
     {loading || error ? <InventoryStatus loading={loading} error={error} refresh={refresh} /> : <div className="af-products-panel">
       <div className="af-products-filters">
         <label className="af-products-search"><span>Search products</span><div><Search size={17} /><input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} placeholder="Name, brand or SKU" /></div></label>
@@ -54,7 +66,7 @@ export default function Products({ mode = "all" }) {
         <label><span>Stock status</span><select value={status} onChange={e => { setStatus(e.target.value); setPage(1); }}><option value="">All stock levels</option>{mode !== "low" && <option value="in">In stock</option>}<option value="low">Low stock</option><option value="out">Out of stock</option></select></label>
       </div>
       <div className="af-products-count" role="status">{filtered.length} of {products.length} products</div>
-      <ProductTable products={filtered.slice(first, first + PAGE_SIZE)} departments={departments} />
+      <ProductTable products={filtered.slice(first, first + PAGE_SIZE)} departments={departments} onEdit={mode === "all" && !editing ? startEdit : undefined} onDelete={mode === "all" && !editing ? startDelete : undefined} />
       <div className="af-products-pagination"><span>{filtered.length ? `${first + 1}–${Math.min(first + PAGE_SIZE, filtered.length)} of ${filtered.length}` : "0 products"}</span><div><button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button><span>Page {current} of {pageCount}</span><button type="button" disabled={current === pageCount} onClick={() => setPage(current + 1)}>Next</button></div></div>
     </div>}
   </section>;

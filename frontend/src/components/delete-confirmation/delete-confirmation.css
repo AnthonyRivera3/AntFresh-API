@@ -1,0 +1,8 @@
+.af-delete-confirmation { border:1px solid #ecc7c7; background:#fffafa; border-radius:12px; padding:20px; margin-bottom:18px; }
+.af-delete-confirmation h2 { font-size:18px; font-weight:750; color:#8d2424; margin:0 0 8px; }
+.af-delete-confirmation p { font-size:13px; color:var(--text-secondary); margin:0 0 14px; }
+.af-delete-confirmation .af-delete-error { color:#a32828; }
+.af-delete-confirmation > div { display:flex; justify-content:flex-end; gap:10px; }
+.af-delete-confirmation button { border:1px solid var(--border); border-radius:7px; padding:10px 15px; background:white; font-size:13px; font-weight:700; }
+.af-delete-confirmation button:last-child { background:#a32828; border-color:#a32828; color:white; }
+.af-delete-confirmation button:disabled { opacity:.55; cursor:default; }

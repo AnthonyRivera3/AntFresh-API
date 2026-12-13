@@ -10,6 +10,7 @@ import departmentsRouter from "./routes/departments.js";
 import { requestLogger } from "./middleware/requestLogger.js";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import inventoryRouter from "./routes/inventory.js";
 
 const app = express();
 
@@ -56,6 +57,7 @@ app.get("/", (req, res) => {
 app.use("/api/products", productsRouter);
 app.use("/api/departments", departmentsRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/inventory", inventoryRouter);
 
 // Handle nonexistent routes
 app.use(notFound);

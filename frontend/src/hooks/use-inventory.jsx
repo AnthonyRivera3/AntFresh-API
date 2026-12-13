@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getProducts, getDepartments } from "../services/inventory-api";
+import { getDepartments } from "../services/inventory-api";
+import { getPrivateInventory } from "../services/private-inventory-api";
 
 export default function useInventory() {
   const [result, setResult] = useState({ products: [], departments: [], error: "", loading: true });
@@ -7,7 +8,7 @@ export default function useInventory() {
 
   useEffect(() => {
     const controller = new AbortController();
-    Promise.all([getProducts(controller.signal), getDepartments(controller.signal)])
+    Promise.all([getPrivateInventory(controller.signal), getDepartments(controller.signal)])
       .then(([products, departments]) => {
         if (!controller.signal.aborted) setResult({ products, departments, error: "", loading: false });
       })

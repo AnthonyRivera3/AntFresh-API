@@ -1,16 +1,115 @@
-.af-product-table-scroll { overflow-x:auto; max-width:100%; }
-.af-product-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; white-space:nowrap; }
-.af-product-table th { padding:14px 16px; background:#f7f9f7; color:var(--text-secondary); font-size:11px; font-weight:700; border-bottom:1px solid var(--border); }
-.af-product-table td { padding:15px 16px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
-.af-product-table tr:last-child td { border-bottom:0; }
-.af-product-table tbody tr:hover { background:#f8fbf8; }
-.af-product-table td:first-child { min-width:180px; white-space:normal; }
-.af-product-table strong { display:block; color:var(--primary); font-weight:700; }
-.af-product-table small { display:block; font-size:11px; color:var(--text-secondary); margin-top:5px; }
-.af-stock-status { display:inline-block; padding:4px 8px; border-radius:5px; font-size:11px; font-weight:700; }
-.af-stock-in { background:#e6f4e7; color:#23613a; }
-.af-stock-low { background:#fff2d8; color:#85510b; }
-.af-stock-out { background:#fce8e8; color:#a32828; }
-.af-product-empty { text-align:center; display:grid; justify-items:center; gap:8px; padding:48px 20px; color:var(--text-secondary); font-size:13px; }
-.af-product-empty h3 { color:var(--primary); font-weight:750; margin:0; font-size:16px; }
-.af-product-empty p { margin:0; }
+.af-product-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.af-product-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.af-product-table th {
+    padding: 14px 16px;
+    background: #f7f9f7;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+}
+
+.af-product-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+
+.af-product-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.af-product-table tbody tr:hover {
+    background: #f8fbf8;
+}
+
+.af-product-table td:first-child {
+    min-width: 180px;
+    white-space: normal;
+}
+
+.af-product-table strong {
+    display: block;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.af-product-table small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.af-stock-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.af-stock-in {
+    background: #e6f4e7;
+    color: #23613a;
+}
+
+.af-stock-low {
+    background: #fff2d8;
+    color: #85510b;
+}
+
+.af-stock-out {
+    background: #fce8e8;
+    color: #a32828;
+}
+
+.af-product-empty {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 48px 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.af-product-empty h3 {
+    color: var(--primary);
+    font-weight: 750;
+    margin: 0;
+    font-size: 16px;
+}
+
+.af-product-empty p {
+    margin: 0;
+}
+
+.af-product-row-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.af-product-row-actions button {
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--primary-light);
+    background: white;
+    font-weight: 650;
+}
+
+.af-product-row-actions button:last-child {
+    color: #a32828;
+}
